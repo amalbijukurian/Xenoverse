@@ -1,0 +1,495 @@
+/* Variables */
+:root {
+    --primary-blue: #1a73e8;
+    --light-blue: #e8f0fe;
+    --dark-blue: #0d47a1;
+    --primary-green: #34a853;
+    --light-green: #e6f4ea;
+    --white: #ffffff;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-400: #ced4da;
+    --gray-500: #adb5bd;
+    --gray-700: #495057;
+    --gray-900: #212529;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--gray-100);
+    color: var(--gray-900);
+    min-height: 100vh;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.primary-btn {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.primary-btn:hover {
+    background-color: var(--dark-blue);
+    box-shadow: var(--shadow);
+}
+
+.secondary-btn {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+}
+
+.secondary-btn:hover {
+    background-color: #d0e0fc;
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.icon-btn:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+/* Onboarding Screen */
+#onboarding {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+}
+
+.logo-container {
+    margin-bottom: 60px;
+    animation: slideUp 0.8s ease-out;
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.logo i {
+    color: var(--primary-green);
+    animation: pulse 2s infinite;
+}
+
+.tagline {
+    font-size: 18px;
+    color: var(--gray-700);
+}
+
+#onboarding .primary-btn {
+    font-size: 18px;
+    padding: 12px 32px;
+    animation: slideUp 1s ease-out 0.3s backwards;
+}
+
+/* Role Selection Screen */
+#role-selection {
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+#role-selection h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: var(--primary-blue);
+    text-align: center;
+}
+
+.role-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 800px;
+}
+
+.role-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    width: 280px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.role-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.role-card:nth-child(2) .role-icon {
+    background-color: var(--light-green);
+    color: var(--primary-green);
+}
+
+.role-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--gray-900);
+}
+
+.role-card p {
+    color: var(--gray-700);
+}
+
+/* Dashboard Layout */
+.dashboard-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--white);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.dashboard-nav .logo {
+    font-size: 24px;
+    gap: 8px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.user-info i {
+    font-size: 20px;
+    color: var(--primary-blue);
+}
+
+.dashboard-content {
+    display: flex;
+    height: calc(100vh - 65px);
+}
+
+.sidebar {
+    width: 240px;
+    background-color: var(--white);
+    padding: 20px 0;
+    box-shadow: 1px 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--gray-700);
+}
+
+.sidebar li:hover {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+}
+
+.sidebar li.active {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+    border-left: 4px solid var(--primary-blue);
+}
+
+.sidebar i {
+    font-size: 18px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.main-content h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: var(--gray-900);
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--gray-300);
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+}
+
+.search-bar button {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 0 4px 4px 0;
+    padding: 0 15px;
+    cursor: pointer;
+}
+
+/* Filter Options */
+.filter-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    background-color: var(--light-blue);
+}
+
+.filter-btn.active {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border-color: var(--primary-blue);
+}
+
+/* Records List for Patient Dashboard */
+.records-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.record-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.record-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.record-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-right: 16px;
+}
+
+.record-info {
+    flex: 1;
+}
+
+.record-info h4 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.record-info p {
+    color: var(--gray-700);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.record-date {
+    color: var(--gray-500);
+    font-size: 13px;
+}
+
+.record-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.upload-btn {
+    margin-top: 20px;
+}
+
+/* Patients List for Doctor Dashboard */
+.patients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.patient-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.patient-card:hover {
+    box-shadow: var(--shadow);
+}
+
+.patient-info h4 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.patient-info p {
+    color: var(--gray-700);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+/* Diagnosis Form */
+.diagnosis-form {
+    background-color: var(--white);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 30px;
+    box-shadow: var(--shadow);
+}
+
+.diagnosis-form h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: var(--primary-blue);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.diagnosis-form .primary-btn {
+    margin-top: 10px;
+} 

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediChain - Blockchain Medical History</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Onboarding Screen -->
+    <section id="onboarding" class="screen active">
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediChain</span>
+            </div>
+            <p class="tagline">Secure blockchain medical records</p>
+        </div>
+        <button class="btn primary-btn" onclick="showScreen('role-selection')">Get Started</button>
+    </section>
+
+    <!-- Role Selection Screen -->
+    <section id="role-selection" class="screen">
+        <h2>Select Your Role</h2>
+        <div class="role-cards">
+            <div class="role-card" onclick="selectRole('patient')">
+                <div class="role-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Patient</h3>
+                <p>Manage your medical records</p>
+            </div>
+            <div class="role-card" onclick="selectRole('doctor')">
+                <div class="role-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3>Doctor</h3>
+                <p>Access patient records</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Dashboard -->
+    <section id="patient-dashboard" class="screen">
+        <nav class="dashboard-nav">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediChain</span>
+            </div>
+            <div class="user-info">
+                <span>John Doe</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </nav>
+        
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul>
+                    <li class="active"><i class="fas fa-file-medical"></i> Medical Records</li>
+                    <li><i class="fas fa-history"></i> Access Logs</li>
+                    <li><i class="fas fa-upload"></i> Upload Documents</li>
+                    <li><i class="fas fa-lock"></i> Permissions</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <h2>My Medical Records</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search records...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="filter-options">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Diagnostics</button>
+                    <button class="filter-btn">Prescriptions</button>
+                    <button class="filter-btn">Lab Results</button>
+                </div>
+                
+                <div class="records-list">
+                    <div class="record-card">
+                        <div class="record-icon"><i class="fas fa-file-medical"></i></div>
+                        <div class="record-info">
+                            <h4>Annual Check-up</h4>
+                            <p>Dr. Sarah Johnson • General Medicine</p>
+                            <span class="record-date">May 15, 2023</span>
+                        </div>
+                        <div class="record-actions">
+                            <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                            <button class="icon-btn"><i class="fas fa-download"></i></button>
+                            <button class="icon-btn"><i class="fas fa-share"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="record-card">
+                        <div class="record-icon"><i class="fas fa-flask"></i></div>
+                        <div class="record-info">
+                            <h4>Blood Test Results</h4>
+                            <p>Metropolis Labs</p>
+                            <span class="record-date">April 2, 2023</span>
+                        </div>
+                        <div class="record-actions">
+                            <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                            <button class="icon-btn"><i class="fas fa-download"></i></button>
+                            <button class="icon-btn"><i class="fas fa-share"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="record-card">
+                        <div class="record-icon"><i class="fas fa-pills"></i></div>
+                        <div class="record-info">
+                            <h4>Prescription</h4>
+                            <p>Dr. Mark Williams • Cardiology</p>
+                            <span class="record-date">March 10, 2023</span>
+                        </div>
+                        <div class="record-actions">
+                            <button class="icon-btn"><i class="fas fa-eye"></i></button>
+                            <button class="icon-btn"><i class="fas fa-download"></i></button>
+                            <button class="icon-btn"><i class="fas fa-share"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn primary-btn upload-btn">
+                    <i class="fas fa-plus"></i> Upload New Record
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Dashboard -->
+    <section id="doctor-dashboard" class="screen">
+        <nav class="dashboard-nav">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediChain</span>
+            </div>
+            <div class="user-info">
+                <span>Dr. Sarah Johnson</span>
+                <i class="fas fa-user-md"></i>
+            </div>
+        </nav>
+        
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul>
+                    <li class="active"><i class="fas fa-users"></i> Patients</li>
+                    <li><i class="fas fa-history"></i> Recent Access</li>
+                    <li><i class="fas fa-file-medical"></i> Add Diagnosis</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <h2>Patient Records</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search patients...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="patients-list">
+                    <div class="patient-card">
+                        <div class="patient-info">
+                            <h4>John Doe</h4>
+                            <p>Patient ID: P12345</p>
+                            <p>Age: 45 • Blood Group: O+</p>
+                        </div>
+                        <div class="patient-actions">
+                            <button class="btn secondary-btn">View Records</button>
+                        </div>
+                    </div>
+                    
+                    <div class="patient-card">
+                        <div class="patient-info">
+                            <h4>Emma Wilson</h4>
+                            <p>Patient ID: P12346</p>
+                            <p>Age: 32 • Blood Group: A-</p>
+                        </div>
+                        <div class="patient-actions">
+                            <button class="btn secondary-btn">View Records</button>
+                        </div>
+                    </div>
+                    
+                    <div class="patient-card">
+                        <div class="patient-info">
+                            <h4>Michael Brown</h4>
+                            <p>Patient ID: P12347</p>
+                            <p>Age: 58 • Blood Group: B+</p>
+                        </div>
+                        <div class="patient-actions">
+                            <button class="btn secondary-btn">View Records</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="diagnosis-form">
+                    <h3>Add New Diagnosis</h3>
+                    <div class="form-group">
+                        <label>Patient ID</label>
+                        <input type="text" placeholder="Enter patient ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Diagnosis Title</label>
+                        <input type="text" placeholder="Enter diagnosis title">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea placeholder="Enter detailed diagnosis"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Prescription</label>
+                        <textarea placeholder="Enter prescription details"></textarea>
+                    </div>
+                    <button class="btn primary-btn">Submit to Blockchain</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html> 
