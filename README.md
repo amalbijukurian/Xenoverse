@@ -1,7 +1,6 @@
 # MediChain - Blockchain-Based Medical History Storage
 
 A modern, secure frontend for a blockchain-based medical history storage application. This project demonstrates a user-friendly interface for patients and doctors to interact with medical records stored on a blockchain.
-xenoverse-teal.vercel.app
 
 ## Features
 
